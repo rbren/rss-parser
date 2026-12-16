@@ -284,4 +284,25 @@ describe('Parser', function() {
   it('should parse atom:link pagination links', function (done) {
     testParseForFile('pagination-links', 'rss', done);
   });
+  for (const contentType of [
+    'text/xml; Charset="ISO-8859-1"',
+    'text/xml;charset=latin1;version=1',
+    'text/xml; note="feed; charset=utf8"; x-charset=utf8; charset=latin1',
+  ]) {
+    it('should decode Latin-1 for ' + contentType, async function() {
+      const xml = Buffer.from('<rss version="2.0"><channel><title>Café</title></channel></rss>', 'latin1');
+      const server = HTTP.createServer((req, res) => {
+        res.setHeader('Content-Type', contentType);
+        res.end(xml);
+      });
+      await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+      try {
+        const feed = await new Parser().parseURL('http://127.0.0.1:' + server.address().port);
+        Expect(feed.title).to.equal('Café');
+      } finally {
+        server.close();
+      }
+    });
+  }
+
 })
