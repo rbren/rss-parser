@@ -225,6 +225,14 @@ let parser = new Parser({
 });
 ```
 
+### Shared watch subscriptions
+
+When given a public Tensorust research watch or card URL, `parseURL` requests
+its RSS representation on the same host. Reuse the parser between polls to
+share ETag and Last-Modified validators with the direct feed URL. Only public
+links with a watch ID and an optional channel are resolved. Commercial
+redistribution requires [separate authorization](https://tools.tensorust.com/terms#redistribution).
+
 ### Redirects
 By default, `parseURL` will follow up to five redirects. You can change this
 with `options.maxRedirects`.
