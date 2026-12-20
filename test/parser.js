@@ -7,6 +7,31 @@ var Parser = require('../index.js');
 
 var Expect = require('chai').expect;
 
+describe('Shared watch subscriptions', function() {
+  const feedUrl = require('../lib/utils').publicWatchFeed;
+  const origin = 'https://tools.tensorust.com';
+  it('uses the same validator key for a dashboard, a card and the RSS URL', function() {
+    ['us-software-jobs', 'nasa-posts', 'w-0123456789abcdef0123456789abcdef'].forEach(id => {
+      const rss = origin + '/watches/' + id + '?format=rss';
+      Expect(feedUrl(origin + '/research-watches?id=' + id + '&channel=workflow')).to.equal(rss);
+      Expect(feedUrl(origin + '/watch-card?id=' + id)).to.equal(rss);
+      Expect(feedUrl(rss)).to.equal(rss);
+    });
+  });
+
+  it('preserves other hosts, filters, credentials and embed grants', function() {
+    [
+      origin + '.example.org/watch-card?id=nasa-posts',
+      origin + '/research-watches?id=nasa-posts&days=7',
+      origin + '/watch-card?id=nasa-posts#grant=private',
+      origin + '/watch-card?id=nasa-posts&id=us-software-jobs',
+      origin + '/watch-card?id=w-123',
+      'https://reader@tools.tensorust.com/watch-card?id=nasa-posts',
+      'https://example.org/feed.xml',
+    ].forEach(input => Expect(feedUrl(input)).to.equal(input));
+  });
+});
+
 var IN_DIR = __dirname + '/input';
 var OUT_DIR = __dirname + '/output';
 
