@@ -1,0 +1,30 @@
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Media RSS thumbnails</title>
+    <media:thumbnail url="https://example.com/feed.jpg" />
+    <item>
+      <title>First usable thumbnail</title>
+      <media:thumbnail />
+      <media:thumbnail width="200" />
+      <media:thumbnail url=" " />
+      <media:thumbnail url="https://example.com/first.jpg" width="160" height="90" time="00:01:12" />
+      <media:thumbnail url="https://example.com/second.jpg" />
+      <enclosure url="https://example.com/video.mp4" type="video/mp4" />
+    </item>
+    <item>
+      <title>Prefer content over group and item</title>
+      <media:thumbnail url="https://example.com/item.jpg" />
+      <media:group>
+        <media:thumbnail url="https://example.com/group.jpg" />
+        <media:content url="https://example.com/low.mp4" />
+        <media:content url="https://example.com/high.mp4">
+          <media:thumbnail url="https://example.com/content.jpg" />
+        </media:content>
+      </media:group>
+    </item>
+    <item>
+      <title>Missing thumbnail URL</title>
+      <media:thumbnail height="90" />
+    </item>
+  </channel>
+</rss>

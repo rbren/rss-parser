@@ -25,6 +25,13 @@ declare namespace Parser {
     type?: string;
   }
 
+  export interface MediaThumbnail {
+    url: string;
+    width?: string;
+    height?: string;
+    time?: string;
+  }
+
   export interface Item {
     link?: string;
     guid?: string;
@@ -37,6 +44,7 @@ declare namespace Parser {
     categories?: string[];
     contentSnippet?: string;
     enclosure?: Enclosure;
+    mediaThumbnail?: MediaThumbnail;
   }
 
   export interface PaginationLinks {
@@ -48,6 +56,7 @@ declare namespace Parser {
   }
 
   export interface Output<U> {
+    mediaThumbnail?: MediaThumbnail;
     image?: {
       link?: string;
       url: string;
