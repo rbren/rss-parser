@@ -148,6 +148,49 @@ describe('Parser', function() {
     testParseForFile('atom-customfields', 'atom', options, done);
   });
 
+  it('should extract Media RSS thumbnails without changing enclosures', function(done) {
+    testParseForFile('media-thumbnail', 'rss', done);
+  });
+
+  it('should extract Atom thumbnails alongside custom fields', async function() {
+    const xml = `<feed xmlns:media="http://search.yahoo.com/mrss/">
+      <media:thumbnail url="feed.jpg"/>
+      <entry>
+        <media:thumbnail url="entry.jpg"/>
+        <media:group><media:thumbnail url="group.jpg"/></media:group>
+      </entry>
+      <entry>
+        <media:content><media:thumbnail url="content.jpg"/></media:content>
+      </entry>
+    </feed>`;
+    const parser = new Parser({customFields: {item: [['media:thumbnail', 'raw', {keepArray: true}]]}});
+    const feed = await parser.parseString(xml);
+    Expect(feed.mediaThumbnail).to.deep.equal({url: 'feed.jpg'});
+    Expect(feed.items[0].mediaThumbnail).to.deep.equal({url: 'group.jpg'});
+    Expect(feed.items[0].raw[0].$.url).to.equal('entry.jpg');
+    Expect(feed.items[1].mediaThumbnail).to.deep.equal({url: 'content.jpg'});
+  });
+
+  it('should read singleton media elements with a custom xml2js attribute key', async function() {
+    const parser = new Parser({xml2js: {explicitArray: false, attrkey: '@'}});
+    const feed = await parser.parseString(`<feed xmlns:media="http://search.yahoo.com/mrss/">
+      <entry><media:thumbnail url="entry.jpg"/></entry>
+      <entry><media:group><media:content>
+        <media:thumbnail url="nested.jpg"/>
+      </media:content></media:group></entry>
+    </feed>`);
+    Expect(feed.items[0].mediaThumbnail.url).to.equal('entry.jpg');
+    Expect(feed.items[1].mediaThumbnail.url).to.equal('nested.jpg');
+  });
+
+  it('should preserve an explicit mediaThumbnail mapping', async function() {
+    const parser = new Parser({customFields: {item: [['poster', 'mediaThumbnail']]}});
+    const feed = await parser.parseString(`<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+      <channel><item><poster>custom.jpg</poster><media:thumbnail url="thumb.jpg"/></item></channel>
+    </rss>`);
+    Expect(feed.items[0].mediaThumbnail).to.equal('custom.jpg');
+  });
+
   it('should parse sibling custom fields', function(done) {
     var options = {
       customFields: {

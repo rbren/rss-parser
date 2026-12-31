@@ -1,0 +1,32 @@
+{
+  "feed": {
+    "items": [
+      {
+        "title": "First usable thumbnail",
+        "enclosure": {
+          "url": "https://example.com/video.mp4",
+          "type": "video/mp4"
+        },
+        "mediaThumbnail": {
+          "url": "https://example.com/first.jpg",
+          "width": "160",
+          "height": "90",
+          "time": "00:01:12"
+        }
+      },
+      {
+        "title": "Prefer content over group and item",
+        "mediaThumbnail": {
+          "url": "https://example.com/content.jpg"
+        }
+      },
+      {
+        "title": "Missing thumbnail URL"
+      }
+    ],
+    "title": "Media RSS thumbnails",
+    "mediaThumbnail": {
+      "url": "https://example.com/feed.jpg"
+    }
+  }
+}

@@ -133,6 +133,12 @@ items:
 * Both `dc:date` and `pubDate` will be available in ISO 8601 format as `isoDate`
 * If `author` is specified, but not `dc:creator`, `creator` will be set to `author` ([see article](http://www.lowter.com/blogs/2008/2/9/rss-dccreator-author))
 * Atom's `updated` becomes `lastBuildDate` for consistency
+* RSS and Atom expose `<media:thumbnail>` as `mediaThumbnail` on the feed or item
+  where it appears. Read `item.mediaThumbnail?.url` for the image URL. Optional
+  `width`, `height` and `time` attributes are strings.
+  The parser uses the first thumbnail with a non-empty URL, preferring
+  `media:content` over `media:group` over the item itself. Use
+  `item.mediaThumbnail ?? feed.mediaThumbnail` for a feed-level fallback.
 
 ## XML Options
 

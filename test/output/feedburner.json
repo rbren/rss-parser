@@ -122,6 +122,11 @@
         "isoDate": "2016-03-04T16:09:00.000Z"
       },
       {
+        "mediaThumbnail": {
+          "url": "https://lh3.googleusercontent.com/-I5VHr9twxlU/AAAAAAAAAAI/AAAAAAAABoc/XKIvgIIEw7I/s72-c/photo.jpg",
+          "width": "72",
+          "height": "72"
+        },
         "title": "Announcing BETA release of the new Ads PHP Client Library",
         "link": "http://feedproxy.google.com/~r/blogspot/lQlzL/~3/4fL4sqBFJ7Q/announcing-beta-release-of-new-ads-php.html",
         "pubDate": "2016-02-22T17:44:00.000Z",
